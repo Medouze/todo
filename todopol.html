@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma To-Do List - Avec Historique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Monsieur fils de monsieur pere</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('active')">Tâches Actives</button>
+            <button class="tab" onclick="switchTab('all')">Historique Complet</button>
+        </div>
+        
+        <div class="input-container">
+            <input type="text" id="taskInput" placeholder="Ajouter une nouvelle tâche..." maxlength="200">
+            <button id="addBtn">Ajouter</button>
+        </div>
+        
+        <div id="activeSection" class="content-section active">
+            <div class="stats">
+                <span>Total: <strong id="totalActiveTasks">0</strong></span>
+                <span>Terminées: <strong id="pendingTasks">0</strong></span>
+            </div>
+            <div class="task-list" id="activeTaskList"></div>
+        </div>
+        
+        <div id="allSection" class="content-section">
+            <div class="stats">
+                <span>Total terminées: <strong id="totalAllTasks">0</strong></span>
+            </div>
+            <div class="task-list" id="allTaskList"></div>
+            <!-- ✅ ID ajouté, onclick supprimé -->
+            <button id="clearCompletedBtn" class="clear-history">
+                🗑️ Vider l'historique des tâches terminées
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
